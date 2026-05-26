@@ -1,0 +1,114 @@
+﻿### ============================
+###  OPC Bridge Service Test API
+###  Base URL (OPCBridgeService)
+### ============================
+
+@base = http://localhost:5005
+
+
+################################################################################
+### 1) BROWSE STRUCTURE (NEW SYSTEM) 
+###    Channels → Groups → SubGroups → Tags
+################################################################################
+
+### 1.1 Get Channels
+GET {{base}}/api/opc/browse/channels
+Accept: application/json
+
+
+### 1.2 Get Main Groups of a Channel (Plc, Qst, Sensor, Wcs)
+GET {{base}}/api/opc/browse/SHU4W_01/groups
+Accept: application/json
+
+
+### 1.3 Get SubGroups of a Main Group
+GET {{base}}/api/opc/browse/SHU4W_01/Plc/subgroups
+Accept: application/json
+
+
+### 1.4 Get full tag list from a subgroup
+### Example: Plc → Memory5
+GET {{base}}/api/opc/browse/SHU4W_01/Plc/Memory5/tags
+Accept: application/json
+
+
+### 1.5 Get full tag list from Wcs (ไม่มี subgroup)
+GET {{base}}/api/opc/browse/SHU4W_01/Wcs/Wcs/tags
+Accept: application/json
+
+
+
+################################################################################
+### 2) RAW OPC BROWSE (LOW-LEVEL DEBUG MODE)
+###    ใช้ไล่โครงสร้าง OPC จาก MX OPC Server โดยตรง
+################################################################################
+
+### 2.1 Browse root items (raw)
+GET {{base}}/api/opc/browse/raw
+Accept: application/json
+
+### 2.2 Browse a specific OPC node (raw child)
+GET {{base}}/api/opc/browse/raw/SHU4W_01.Plc
+Accept: application/json
+
+### 2.3 Browse recursive entire tree (raw)
+GET {{base}}/api/opc/browse/raw/tree
+Accept: application/json
+
+### 2.4 Browse recursive from specific node
+GET {{base}}/api/opc/browse/raw/tree/SHU4W_01.Plc
+Accept: application/json
+
+
+
+################################################################################
+### 3) READ / WRITE OPC (OpcDataController)
+################################################################################
+
+### 3.1 Read OPC value (direct read)
+GET {{base}}/api/opc/read?tag=SHU4W_01%5C_Connected
+Accept: application/json
+
+### 3.2 Read OPC Username
+GET {{base}}/api/opc/read?tag=SHU4W_01.Qst.Reserve.Username
+Accept: application/json
+
+### 3.3 Read OPC value from Cache
+GET {{base}}/api/opc/readcache?tag=SHU4W_01.Qst.Reserve.Username
+Accept: application/json
+
+### 3.4 Write OPC value
+POST {{base}}/api/opc/write
+Content-Type: application/json
+
+{
+  "tag": "SHU4W_01.Qst.Reserve.Username",
+  "value": "GolfBu"
+}
+
+
+
+################################################################################
+### 4) SUBSCRIBE STATUS / ACTIVE SUBSCRIPTION GROUPS
+################################################################################
+
+### 4.1 ดูว่ามีกลุ่มไหนบ้างที่ OPCBridgeService Subscribe อยู่
+GET {{base}}/api/opc/subscription/groups
+Accept: application/json
+
+
+
+################################################################################
+### 5) CUSTOM SUBSCRIBE (Manual) - OPTIONAL
+###    ใช้เฉพาะ Debug เท่านั้น (ระบบจริง Subscribe อัตโนมัติ)
+################################################################################
+
+### 5.1 Subscribe tag list (manual)
+POST {{base}}/api/opc/subscribe
+Content-Type: application/json
+
+[
+  "SHU4W_01.Plc.Memory5.MacAddress",
+  "SHU4W_01.Plc.Memory5.NameShuttle"
+]
+

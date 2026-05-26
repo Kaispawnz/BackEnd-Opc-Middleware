@@ -1,0 +1,642 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "OPC API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "ลงทะเบียนผู้ใช้งานใหม่",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "ข้อมูล Username และ Password",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "เข้าสู่ระบบเพื่อรับ JWT Token",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "ข้อมูล Username และ Password",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/alias": {
+      "get": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "ดึงรายการ Tag Alias ทั้งหมดที่มีในระบบ | (ต้องใส่ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/read/{tagAlias}": {
+      "get": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "อ่านค่าจาก OPC โดยระบุ Tag Alias | (ต้องใส่ X-Opc-Channel และ Authorization)",
+        "parameters": [
+          {
+            "name": "tagAlias",
+            "in": "path",
+            "description": "ชื่อ Alias ของ Tag ที่ต้องการอ่าน",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/read-batch": {
+      "post": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "อ่านค่าหลายๆ Tag พร้อมกัน (Batch Read) โดยระบุรายการ Tag Aliases | (ต้องใส่ X-Opc-Channel และ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "ชุดของ Tag Aliases ที่ต้องการอ่าน",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcReadBatchRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcReadBatchRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcReadBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/write": {
+      "post": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "เขียนค่าลงใน OPC โดยระบุ Tag Alias และค่าที่ต้องการเขียน | (ต้องใส่ X-Opc-Channel และ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "ข้อมูล Tag Alias และ Value ที่ต้องการเขียน",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcWriteRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcWriteRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcWriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/write-batch": {
+      "post": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "เขียนค่าหลายๆ Tag พร้อมกัน (Batch Write) | (ต้องใส่ X-Opc-Channel และ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "ข้อมูล JSON ที่เก็บคู่ของ Tag Alias และ Value",
+          "content": {
+            "application/json": {
+              "schema": { }
+            },
+            "text/json": {
+              "schema": { }
+            },
+            "application/*+json": {
+              "schema": { }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/monitor/read-batch": {
+      "get": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "ดึงข้อมูลสำหรับหน้า Monitor (เช่น Connect Status และ IP Address) ของทุก Channel",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/monitor/read-index-batch": {
+      "get": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "อ่านข้อมูลตามรายการที่กำหนดใน tag-alias-index.json สำหรับ Channel ปัจจุบัน | (ต้องใส่ X-Opc-Channel และ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/config/wcs-write": {
+      "get": {
+        "tags": [
+          "Opc"
+        ],
+        "summary": "ดึงรายการ Config สำหรับการเขียนข้อมูล WCS",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/admin/groups/subscribed": {
+      "get": {
+        "tags": [
+          "OpcAdmin"
+        ],
+        "summary": "ดึงรายการกลุ่ม (Groups) ที่ได้ทำการ Subscribe ไว้ใน OPC Bridge | (ต้องใส่ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/browse/channels": {
+      "get": {
+        "tags": [
+          "OpcBrowse"
+        ],
+        "summary": "ดึงรายการ Channels ทั้งหมดจาก OPC Bridge | (ต้องใส่ Authorization)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/browse/{channel}/groups": {
+      "get": {
+        "tags": [
+          "OpcBrowse"
+        ],
+        "summary": "ดึงรายการกลุ่ม (Groups) ที่ได้ทำการ Subscribe ไว้ใน OPC Bridge | (ต้องใส่ Authorization)",
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "path",
+            "description": "ชื่อ Channel",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/browse/{channel}/{main}/subgroups": {
+      "get": {
+        "tags": [
+          "OpcBrowse"
+        ],
+        "summary": "ดึงรายการกลุ่มย่อย (Subgroups) ของ Channel และ Main Group ที่กำหนด | (ต้องใส่ Authorization)",
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "path",
+            "description": "ชื่อ Channel",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "main",
+            "in": "path",
+            "description": "ชื่อ Main Group",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/browse/{channel}/{main}/{sub}/tags": {
+      "get": {
+        "tags": [
+          "OpcBrowse"
+        ],
+        "summary": "ดึงรายการ Tags ทั้งหมดใน Subgroup ที่กำหนด | (ต้องใส่ Authorization)",
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "path",
+            "description": "ชื่อ Channel",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "main",
+            "in": "path",
+            "description": "ชื่อ Main Group",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sub",
+            "in": "path",
+            "description": "ชื่อ Sub Group",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/opc/update": {
+      "post": {
+        "tags": [
+          "OpcUpdate"
+        ],
+        "summary": "รับข้อมูลอัปเดตของ Tag จาก OPC Bridge (Internal use)",
+        "parameters": [
+          {
+            "name": "X-Opc-Channel",
+            "in": "header",
+            "description": "Specify the OPC Channel (e.g., SHU4W_01, SHU4W_02)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "ข้อมูล Tag และ Value ที่อัปเดต",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpcUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpcReadBatchRequest": {
+        "type": "object",
+        "properties": {
+          "tagAliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpcUpdateDto": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpcWriteRequest": {
+        "type": "object",
+        "properties": {
+          "tagAlias": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Insert JWT token below",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
+}

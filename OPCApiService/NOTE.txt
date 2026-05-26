@@ -1,0 +1,29 @@
+﻿รูปแบบที่ 1: OPCBridgeService → Subscribe ทั้ง Channel (Auto Subscribe)
+
+เขียนใน Program.cs:
+foreach (var channel in OpcCore.Store.BrowseCache.Keys)
+    OpcCore.GroupFactory.SubscribeChannel(channel);
+
+สิ่งที่เกิดขึ้นคือ
+
+สร้าง OPC Subscription ทุก Tag ในทุก SubGroup ของทุก Channel
+OPCBridgeService จะ Broadcast ทุก DataChange ไปที่ OPCApiService ผ่าน Forwarder
+OPCApiService จะยิงเข้าหา SignalR Hub ตามชื่อ Tag
+
+นี่คือ ระบบ Push แบบ Auto ทั้งหมด
+
+รูปแบบที่ 2: OPCApiService (SignalR) → Subscribe เฉพาะ Tag ที่ Client ขอ
+
+ในไฟล์ OpcHub.cs:
+public async Task SubscribeTag(string tag)
+{
+    await Groups.AddToGroupAsync(Context.ConnectionId, tag);
+}
+
+หมายความว่า:
+
+Client จะต้องเรียก connection.invoke("SubscribeTag", tag)
+Client จะได้รับเฉพาะข้อความของ Tag นั้นเท่านั้น
+
+SignalR ส่งเฉพาะ Group ที่ชื่อ = Tag
+

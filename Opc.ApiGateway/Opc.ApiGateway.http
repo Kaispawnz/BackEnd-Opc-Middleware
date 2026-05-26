@@ -1,0 +1,6 @@
+@Opc.ApiGateway_HostAddress = http://localhost:5245
+
+GET {{Opc.ApiGateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,237 @@
+[
+  {
+    "ContainingType": "OPCApiService.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "OPCApiService.DTOs.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "OPCApiService.DTOs.RegisterRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcAdminController",
+    "Method": "GetSubscribedGroups",
+    "RelativePath": "api/opc/admin/groups/subscribed",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "ListAlias",
+    "RelativePath": "api/opc/alias",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcBrowseController",
+    "Method": "GetGroups",
+    "RelativePath": "api/opc/browse/{channel}/groups",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "channel",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcBrowseController",
+    "Method": "GetSubgroups",
+    "RelativePath": "api/opc/browse/{channel}/{main}/subgroups",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "channel",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "main",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcBrowseController",
+    "Method": "GetTags",
+    "RelativePath": "api/opc/browse/{channel}/{main}/{sub}/tags",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "channel",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "main",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "sub",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcBrowseController",
+    "Method": "GetChannels",
+    "RelativePath": "api/opc/browse/channels",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "GetWcsWriteConfig",
+    "RelativePath": "api/opc/config/wcs-write",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "MonitorReadBatch",
+    "RelativePath": "api/opc/monitor/read-batch",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "MonitorReadIndexBatch",
+    "RelativePath": "api/opc/monitor/read-index-batch",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "ReadBatch",
+    "RelativePath": "api/opc/read-batch",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OPCApiService.DTOs.OpcReadBatchRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "Read",
+    "RelativePath": "api/opc/read/{tagAlias}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tagAlias",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcUpdateController",
+    "Method": "Receive",
+    "RelativePath": "api/opc/update",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OPCApiService.Controllers.OpcUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "Write",
+    "RelativePath": "api/opc/write",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "OPCApiService.Controllers.OpcWriteRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "OPCApiService.Controllers.OpcController",
+    "Method": "WriteBatch",
+    "RelativePath": "api/opc/write-batch",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "json",
+        "Type": "System.Text.Json.JsonElement",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

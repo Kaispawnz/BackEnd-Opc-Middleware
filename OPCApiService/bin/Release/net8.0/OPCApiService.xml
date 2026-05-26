@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OPCApiService</name>
+    </assembly>
+    <members>
+        <member name="M:OPCApiService.Controllers.AuthController.Register(OPCApiService.DTOs.RegisterRequest)">
+            <summary>
+            ลงทะเบียนผู้ใช้งานใหม่
+            </summary>
+            <param name="req">ข้อมูล Username และ Password</param>
+            <returns>ผลลัพธ์การลงทะเบียน</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.AuthController.Login(OPCApiService.DTOs.LoginRequest)">
+            <summary>
+            เข้าสู่ระบบเพื่อรับ JWT Token
+            </summary>
+            <param name="req">ข้อมูล Username และ Password</param>
+            <returns>JWT Token และชื่อผู้ใช้งาน</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcAdminController.GetSubscribedGroups">
+            <summary>
+            ดึงรายการกลุ่ม (Groups) ที่ได้ทำการ Subscribe ไว้ใน OPC Bridge | (ต้องใส่ Authorization)
+            </summary>
+            <returns>รายการกลุ่มที่ Subscribed</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcBrowseController.GetChannels">
+            <summary>
+            ดึงรายการ Channels ทั้งหมดจาก OPC Bridge | (ต้องใส่ Authorization)
+            </summary>
+            <returns>รายการ Channel</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcBrowseController.GetGroups(System.String)">
+            <summary>
+            ดึงรายการกลุ่ม (Groups) ที่ได้ทำการ Subscribe ไว้ใน OPC Bridge | (ต้องใส่ Authorization)
+            </summary>
+            <param name="channel">ชื่อ Channel</param>
+            <returns>รายการกลุ่มหลัก</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcBrowseController.GetSubgroups(System.String,System.String)">
+            <summary>
+            ดึงรายการกลุ่มย่อย (Subgroups) ของ Channel และ Main Group ที่กำหนด | (ต้องใส่ Authorization)
+            </summary>
+            <param name="channel">ชื่อ Channel</param>
+            <param name="main">ชื่อ Main Group</param>
+            <returns>รายการกลุ่มย่อย</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcBrowseController.GetTags(System.String,System.String,System.String)">
+            <summary>
+            ดึงรายการ Tags ทั้งหมดใน Subgroup ที่กำหนด | (ต้องใส่ Authorization)
+            </summary>
+            <param name="channel">ชื่อ Channel</param>
+            <param name="main">ชื่อ Main Group</param>
+            <param name="sub">ชื่อ Sub Group</param>
+            <returns>รายการ Tag</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.ListAlias">
+            <summary>
+            ดึงรายการ Tag Alias ทั้งหมดที่มีในระบบ | (ต้องใส่ Authorization)
+            </summary>
+            <returns>รายการของ Tag Alias</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.Read(System.String)">
+            <summary>
+            อ่านค่าจาก OPC โดยระบุ Tag Alias | (ต้องใส่ X-Opc-Channel และ Authorization)
+            </summary>
+            <param name="tagAlias">ชื่อ Alias ของ Tag ที่ต้องการอ่าน</param>
+            <returns>ผลลัพธ์การอ่านค่า</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.ReadBatch(OPCApiService.DTOs.OpcReadBatchRequest)">
+            <summary>
+            อ่านค่าหลายๆ Tag พร้อมกัน (Batch Read) โดยระบุรายการ Tag Aliases | (ต้องใส่ X-Opc-Channel และ Authorization)
+            </summary>
+            <param name="dto">ชุดของ Tag Aliases ที่ต้องการอ่าน</param>
+            <returns>รายการผลลัพธ์การอ่านค่า</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.Write(OPCApiService.Controllers.OpcWriteRequest)">
+            <summary>
+            เขียนค่าลงใน OPC โดยระบุ Tag Alias และค่าที่ต้องการเขียน | (ต้องใส่ X-Opc-Channel และ Authorization)
+            </summary>
+            <param name="dto">ข้อมูล Tag Alias และ Value ที่ต้องการเขียน</param>
+            <returns>ผลลัพธ์การเขียนค่า</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.WriteBatch(System.Text.Json.JsonElement)">
+            <summary>
+            เขียนค่าหลายๆ Tag พร้อมกัน (Batch Write) | (ต้องใส่ X-Opc-Channel และ Authorization)
+            </summary>
+            <param name="json">ข้อมูล JSON ที่เก็บคู่ของ Tag Alias และ Value</param>
+            <returns>รายการผลลัพธ์การเขียนค่าแต่ละตัว</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.MonitorReadBatch">
+            <summary>
+            ดึงข้อมูลสำหรับหน้า Monitor (เช่น Connect Status และ IP Address) ของทุก Channel 
+            </summary>
+            <returns>รายการข้อมูลสถานะของแต่ละ Channel</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.MonitorReadIndexBatch">
+            <summary>
+            อ่านข้อมูลตามรายการที่กำหนดใน tag-alias-index.json สำหรับ Channel ปัจจุบัน | (ต้องใส่ X-Opc-Channel และ Authorization)
+            </summary>
+            <returns>รายการข้อมูลค่าของ Tag</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcController.GetWcsWriteConfig">
+            <summary>
+            ดึงรายการ Config สำหรับการเขียนข้อมูล WCS
+            </summary>
+            <returns>รายการ Alias ที่กำหนดไว้ใน wcs-write.json</returns>
+        </member>
+        <member name="M:OPCApiService.Controllers.OpcUpdateController.Receive(OPCApiService.Controllers.OpcUpdateDto)">
+            <summary>
+            รับข้อมูลอัปเดตของ Tag จาก OPC Bridge (Internal use)
+            </summary>
+            <param name="dto">ข้อมูล Tag และ Value ที่อัปเดต</param>
+            <returns>HTTP Status 200</returns>
+        </member>
+    </members>
+</doc>

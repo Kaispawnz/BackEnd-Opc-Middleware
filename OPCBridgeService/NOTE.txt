@@ -1,0 +1,38 @@
+### OpcDaBrowseElement จาก Assembly: TitaniumAS.Opc.Client.Da.Browsing
+	| Property           | Type                         | ใช้ทำอะไร													|
+	| ------------------ | ---------------------------- | ----------------------------------------------------------|
+	| **Name**           | string                       | ชื่อโหนด เช่น Plc, Sensor, Memory1, Username					|
+	| **ItemId**         | string                       | ชื่อเต็มใน OPC เช่น `SHU4W_01.Plc.Memory5.WcsReadFromPlc`		|
+	| **IsItem**         | bool                         | True = เป็น TAG ที่อ่าน/เขียนได้									|
+	| **IsHint**         | bool                         | True = เป็น Node ที่ OPC Server แนะนำ (แต่ไม่ใช่ item จริง)			|
+	| **HasChildren**    | bool                         | มี Sub-Folder หรือ Sub-Tag									|
+	| **ItemProperties** | OpcDaBrowseElementProperties | ใช้ดึง properties ของ tag เพิ่มเติม (optional)					|
+
+### ตัวอย่างผลลัพธ์
+	[0] {Plc (ItemId: SHU4W_00.Plc, IsItem: False, HasChildren: True)}
+	[1] {Qst (ItemId: SHU4W_00.Qst, IsItem: False, HasChildren: True)}
+	[2] {Sensor (ItemId: SHU4W_00.Sensor, IsItem: False, HasChildren: True)}
+	[3] {Wcs (ItemId: SHU4W_00.Wcs, IsItem: False, HasChildren: True)}
+	[4] {Device Statistics (ItemId: SHU4W_00.Device Statistics, IsItem: False, HasChildren: True)}
+
+### ความหมาย:
+	- ทั้งหมดคือ Main Groups ของ Channel SHU4W_00
+	- ไม่มีตัวไหนเป็น Tag จริง (IsItem = false)
+	- ทุกอันมีโฟลเดอร์ย่อย (HasChildren = true)
+	- ItemId เอาไว้ใช้เป็น path สำหรับ Browse deeper เช่น:
+		browser.GetElements("SHU4W_00.Wcs");
+		browser.GetElements("SHU4W_00.Plc.Memory5");
+
+### ตัวอย่าง Node ระดับ Tag จริง ("Leaf Node")
+	Name		= "WcsReadFromPlc"
+	ItemId		= "SHU4W_01.Plc.Memory5.WcsReadFromPlc"
+	IsItem		= true
+	IsHint		= false
+	HasChildren = false
+
+	ค่าที่สามารถนำไป Read ได้ คือ ItemId เช่น: OpcCore.Client.ReadItem("SHU4W_01.Plc.Memory5.WcsReadFromPlc");
+
+### สรุปการใช้งานเป็นขั้นตอน
+	1) Browse Main Level	-> browser.GetElements("SHU4W_01");
+	2) Browse Sub-Level		-> browser.GetElements("SHU4W_01.Plc");
+	3) Browse Tag-Level		-> browser.GetElements("SHU4W_01.Plc.Memory5");

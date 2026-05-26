@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="../TitaniumAS.Opc.Client/TitaniumAS.Opc.Client/TitaniumAS.Opc.Client.csproj" Id="0f7347f4-79f1-4c63-8c75-60f8d1a7e950" />
+  <Project Path="OPCApiService/OPCApiService.csproj" Id="fcd8a1bc-f1b5-4bc7-945b-aa0e90b6fc89" />
+  <Project Path="OPCBridgeService/OPCBridgeService.csproj" Id="cd9b3dd1-759e-43dc-aa1d-0046954c1513" />
+  <Project Path="Opc.Bridge/Opc.Bridge.csproj" />
+  <Project Path="Opc.Worker/Opc.Worker.csproj" />
+  <Project Path="Opc.ApiGateway/Opc.ApiGateway.csproj" />
+  <Project Path="SharedModels/SharedModels.csproj" Id="845c1255-0b7b-43c3-bc68-29400c4c13d9" />
+</Solution>

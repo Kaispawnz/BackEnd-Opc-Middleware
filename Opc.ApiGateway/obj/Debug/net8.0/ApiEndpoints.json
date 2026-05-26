@@ -1,0 +1,98 @@
+[
+  {
+    "ContainingType": "Opc.ApiGateway.Controllers.DeviceCommandController",
+    "Method": "SendCommand",
+    "RelativePath": "api/device/command",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Opc.ApiGateway.Controllers.DeviceCommandRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Opc.ApiGateway.Controllers.DeviceCommandController",
+    "Method": "ConfirmEvent",
+    "RelativePath": "api/device/confirm-event",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Opc.ApiGateway.Controllers.ConfirmEventRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Opc.ApiGateway.Controllers.DeviceCommandController",
+    "Method": "GetPendingAlerts",
+    "RelativePath": "api/device/pending-alerts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "deviceName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Opc.ApiGateway.Controllers.OpcUpdateController",
+    "Method": "TriggerAlert",
+    "RelativePath": "api/opc/alert",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Opc.ApiGateway.Controllers.OpcAlertDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Opc.ApiGateway.Controllers.OpcUpdateController",
+    "Method": "CancelAlert",
+    "RelativePath": "api/opc/alert-cancel",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Opc.ApiGateway.Controllers.OpcAlertCancelDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Opc.ApiGateway.Controllers.OpcUpdateController",
+    "Method": "Receive",
+    "RelativePath": "api/opc/update",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Opc.ApiGateway.Controllers.OpcUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

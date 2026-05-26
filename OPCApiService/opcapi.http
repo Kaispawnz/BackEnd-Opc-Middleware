@@ -1,0 +1,149 @@
+﻿@host = http://localhost:5020
+
+### ==================================================================================
+### 1. AUTHENTICATION MODULE
+### ==================================================================================
+
+### 1.1 Register New User
+# Registers a new user in the system.
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "tester",
+    "password": "password123"
+}
+
+### 1.2 Login (System Scope)
+# Logs in to get a generic token (no channel context yet).
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "tester",
+    "password": "password123"
+}
+
+### @authToken = {{login.response.body.token}}
+
+### 1.3 Select Channel (Channel Scope)
+# Exchanges the generic token for a channel-specific token.
+# Required for Reading/Writing tags.
+# @name selectChannel
+POST {{host}}/api/auth/select-channel
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+    "channel": "SHU4W_01"
+}
+
+### @channelToken = {{selectChannel.response.body.token}}
+
+
+### ==================================================================================
+### 2. BROWSING MODULE
+### Description: Explore the OPC hierarchy. No special token required for these.
+### ==================================================================================
+
+### 2.1 Get All Channels
+GET {{host}}/api/opc/browse/channels
+
+### 2.2 Get Main Groups
+# Requires a valid channel name in the URL.
+GET {{host}}/api/opc/browse/SHU4W_01/groups
+
+### 2.3 Get Sub Groups
+# Drill down into a main group (e.g., "Plc").
+GET {{host}}/api/opc/browse/SHU4W_01/Plc/subgroups
+
+### 2.4 Get Tags
+# Drill down into a sub group (e.g., "CrossCheck") to see actual tags.
+GET {{host}}/api/opc/browse/SHU4W_01/Plc/CrossCheck/tags
+
+
+### ==================================================================================
+### 3. I/O MODULE
+### Description: Read and Write values. REQUIRES @channelToken (Step 1.3).
+### ==================================================================================
+
+### 3.1 Get All Tag Aliases
+# Lists all aliases defined in the system (if any).
+GET {{host}}/api/opc/alias
+Authorization: Bearer {{channelToken}}
+
+### 3.2 Read Single Tag
+# Reads a tag using its Alias or relative path if configured.
+POST {{host}}/api/opc/read
+Authorization: Bearer {{channelToken}}
+Content-Type: application/json
+
+{
+    "tagAlias": "Command"
+}
+
+### 3.3 Read Batch Tags
+# Reads multiple tags in one request.
+POST {{host}}/api/opc/read-batch
+Content-Type: application/json
+Authorization: Bearer {{channelToken}}
+
+{
+    "tagAliases": [
+        "Command",
+        "Direction",
+        "Mode"
+    ]
+}
+
+### 3.4 Write Single Tag
+# Writes a value to a tag.
+POST {{host}}/api/opc/write
+Content-Type: application/json
+Authorization: Bearer {{channelToken}}
+
+{
+    "tagAlias": "Command",
+    "value": 1
+}
+
+### 3.5 Write Batch Tags
+# Writes values to multiple tags simultaneously.
+POST {{host}}/api/opc/write-batch
+Content-Type: application/json
+Authorization: Bearer {{channelToken}}
+
+{
+    "items": [
+        { "tagAlias": "Command", "value": 0 },
+        { "tagAlias": "Mode", "value": 1 }
+    ]
+}
+
+
+### ==================================================================================
+### 4. ADMIN & DIAGNOSTICS MODULE
+### ==================================================================================
+
+### 4.1 Get Subscribed Groups
+# See what groups the Bridge Service is currently monitoring.
+GET {{host}}/api/opc/admin/groups/subscribed
+Authorization: Bearer {{channelToken}}
+
+
+### ==================================================================================
+### 5. INTERNAL / WEBHOOKS
+### Description: Endpoints used by the Bridge Service to push updates.
+### ==================================================================================
+
+### 5.1 Simulate Incoming Update
+# Manually push a data update (usually done by Bridge Service) to test SignalR clients.
+POST {{host}}/api/opc/update
+Content-Type: application/json
+
+{
+    "tag": "SHU4W_01.Plc.CrossCheck.Command",
+    "value": 123,
+    "time": "2023-10-27T10:00:00Z"
+}

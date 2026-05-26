@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "Full System",
+    "Projects": [
+      {
+        "Path": "Opc.ApiGateway\\Opc.ApiGateway.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Opc.Worker\\Opc.Worker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Opc.Bridge\\Opc.Bridge.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
